@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
+import Aurora from "@/components/ui/Aurora";
+import GlitchText from "@/components/ui/GlitchText";
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -64,9 +66,13 @@ export default function Hero() {
           <source src="/video/intro.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
+        {/* Aurora drift layer */}
+        <Aurora />
         {/* Gradient overlay for legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-bg/30 via-bg/50 to-bg" />
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-bg/55 to-bg" />
         <div className="absolute inset-0 bg-grid opacity-40" />
+        {/* Subtle vignette */}
+        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 40%, rgba(10,10,10,0.6) 100%)" }} />
       </div>
 
       <div className="section flex min-h-[100vh] flex-col justify-center">
@@ -86,7 +92,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="font-head text-[clamp(2.5rem,7vw,6rem)] font-bold leading-[0.95] tracking-tight"
         >
-          <span className="block text-chrome">Engineered</span>
+          <GlitchText className="block text-chrome cursor-default">Engineered</GlitchText>
           <span className="block text-cyan-grad italic">at velocity.</span>
         </motion.h1>
 

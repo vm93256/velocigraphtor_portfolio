@@ -14,12 +14,17 @@ export default function Projects() {
       <Reveal>
         <div className="mb-4 flex items-center gap-3">
           <div className="h-px w-12 bg-cyan" />
-          <span className="font-mono text-xs tracking-[0.3em] text-cyan">FEATURED WORK</span>
+          <span className="font-mono text-xs tracking-[0.3em] text-cyan">SELECTED WORK · 5 OF 30+</span>
         </div>
         <h2 className="font-head text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-chrome">
-          Things we built.<br />
-          <span className="text-ink-mist">Things you can ship.</span>
+          A taste of what we ship.
+          <br />
+          <span className="text-ink-mist">The full list is longer.</span>
         </h2>
+        <p className="mt-4 max-w-2xl text-ink-mist">
+          These are the projects we can show publicly. Most client work runs under NDA. References,
+          private case studies, and additional work samples available on request during discovery.
+        </p>
       </Reveal>
 
       <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
@@ -28,7 +33,20 @@ export default function Projects() {
             <ProjectCard project={p} />
           </Reveal>
         ))}
+        <Reveal delay={PROJECTS.length * 0.08}>
+          <AndMoreCard />
+        </Reveal>
       </div>
+
+      {/* Confidence strip */}
+      <Reveal delay={0.4}>
+        <div className="mt-12 grid grid-cols-2 gap-y-4 rounded-2xl bg-bg-char/60 px-8 py-6 ring-1 ring-white/5 backdrop-blur sm:grid-cols-4">
+          <Stat n="30+" l="Projects shipped" />
+          <Stat n="100M+" l="Users at scale" />
+          <Stat n="8 yrs" l="Senior experience" />
+          <Stat n="5" l="In-house engineers" />
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -141,6 +159,68 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
       </div>
+    </motion.div>
+  );
+}
+
+function Stat({ n, l }: { n: string; l: string }) {
+  return (
+    <div className="text-center">
+      <div className="font-head text-3xl font-bold text-cyan">{n}</div>
+      <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-smoke">{l}</div>
+    </div>
+  );
+}
+
+function AndMoreCard() {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(useTransform(y, [-50, 50], [4, -4]), { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(useTransform(x, [-50, 50], [-4, 4]), { stiffness: 200, damping: 20 });
+
+  const handle = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    x.set(e.clientX - rect.left - rect.width / 2);
+    y.set(e.clientY - rect.top - rect.height / 2);
+  };
+  const reset = () => { x.set(0); y.set(0); };
+
+  return (
+    <motion.div
+      ref={ref}
+      onMouseMove={handle}
+      onMouseLeave={reset}
+      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+      className="group relative flex h-full min-h-[480px] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-bg-char via-bg to-bg-char p-10 ring-1 ring-cyan/20 hover:ring-cyan/50 transition"
+    >
+      {/* Background pattern */}
+      <div className="pointer-events-none absolute inset-0 opacity-30 transition group-hover:opacity-60">
+        <div className="absolute inset-0 bg-grid" />
+        <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-cyan/20 blur-3xl" />
+        <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-gold/10 blur-3xl" />
+      </div>
+
+      <div className="relative" style={{ transform: "translateZ(20px)" }}>
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan">+ More Work</span>
+        <h3 className="mt-6 font-head text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[0.95] text-chrome">
+          30+ projects.<br />
+          <span className="text-cyan-grad italic">Under NDA.</span>
+        </h3>
+        <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-mist">
+          Enterprise platforms, AI integrations, mobile apps, e-commerce migrations, internal
+          tooling — most of what we ship is bound by client confidentiality. References available
+          on request.
+        </p>
+      </div>
+
+      <div className="relative mt-8 flex items-center gap-2 font-head text-sm font-bold text-cyan group-hover:translate-x-1 transition" style={{ transform: "translateZ(20px)" }}>
+        Discuss your project →
+      </div>
+
+      {/* Hover accent line */}
+      <div className="pointer-events-none absolute inset-x-10 bottom-10 h-px bg-gradient-to-r from-cyan/0 via-cyan to-cyan/0 opacity-0 group-hover:opacity-100 transition" />
     </motion.div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -32,9 +33,17 @@ export default function Navigation() {
         }`}
       >
         <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="grid h-9 w-9 place-items-center rounded-md bg-bg-char ring-1 ring-white/10 group-hover:ring-cyan/50 transition">
-              <span className="font-head text-base font-bold text-chrome">V</span>
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="relative grid h-9 w-9 place-items-center rounded-md bg-bg-char ring-1 ring-white/10 group-hover:ring-cyan/50 transition overflow-hidden">
+              <Image
+                src="/icons/logo-trim.png"
+                alt="Velocigraphtor"
+                width={28}
+                height={28}
+                className="object-contain transition group-hover:scale-110"
+                priority
+              />
+              <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-cyan/0 via-cyan/0 to-cyan/10 opacity-0 group-hover:opacity-100 transition" />
             </div>
             <span className="hidden font-head text-sm font-bold tracking-[0.18em] text-ink sm:inline">
               VELOCIGRAPHTOR

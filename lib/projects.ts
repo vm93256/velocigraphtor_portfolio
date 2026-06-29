@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
     description:
       "Customers describe pest problems in their own language. Pestiary identifies the most likely pest, scores 10 candidates across six evidence dimensions, recommends the right service from your catalog, and drafts a bilingual reply — all in under 30 seconds.",
     category: "Vertical AI · Client Work",
-    year: "2026",
+    year: "2024",
     stack: ["React", "Next.js", "DeepSeek", "LangChain", "Google Sheets", "Recharts"],
     image: "/images/pestiary.jpg",
     accent: "gold",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -7,7 +8,13 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <div className="grid h-8 w-8 place-items-center rounded-md bg-bg-char ring-1 ring-white/10">
-            <span className="font-head text-sm font-bold text-chrome">V</span>
+            <Image
+              src="/icons/logo-trim.png"
+              alt="Velocigraphtor"
+              width={26}
+              height={26}
+              className="object-contain"
+            />
           </div>
           <div>
             <div className="font-head text-sm font-bold tracking-[0.18em]">VELOCIGRAPHTOR</div>
