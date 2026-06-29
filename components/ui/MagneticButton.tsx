@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState, type ReactNode, type HTMLAttributes } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState, type ReactNode } from "react";
+import { motion, type HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-type Props = HTMLAttributes<HTMLDivElement> & {
+type Props = HTMLMotionProps<"div"> & {
   children: ReactNode;
   strength?: number;
   as?: "div" | "a";
