@@ -61,9 +61,9 @@ export default function Contact() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <MagneticButton as="a" href="mailto:velocigraphtor@gmail.com">
+              <MagneticButton as="a" href="mailto:contact@velocigraphtor.com">
                 <span className="group inline-flex items-center gap-2 rounded-full bg-cyan px-6 py-3.5 font-head font-bold text-bg hover:bg-cyan-deep transition">
-                  velocigraphtor@gmail.com
+                  contact@velocigraphtor.com
                   <ArrowRight size={16} className="transition group-hover:translate-x-1" />
                 </span>
               </MagneticButton>
